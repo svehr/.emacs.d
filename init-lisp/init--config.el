@@ -139,6 +139,11 @@ i.e. undo-tree setup")
    :config
    ;; NOTE: see 'general' :config for keybindings
 
+   ;; Setting 'evil-want-minibuffer' to t is not working in emacs 31 atm.
+   ;; (see https://github.com/emacs-evil/evil/issues/2034)
+   (put 'evil-default-state 'permanent-local t)
+   (put 'evil-echo-state 'permanent-local t)
+
    (require 'evil)
    (evil-mode 1)
 
