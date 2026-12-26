@@ -304,6 +304,14 @@
 (my/kbd/bind/quick
  "g" #'my/git:transient-prefix)
 
+(progn
+  ;; ai; agent; claude; vterm
+  (my/kbd/bind/quick
+   "ki" #'claude-code
+   "C-SPC" #'evil-emacs-state)
+
+  (my/kbd/bind/emacs "C-SPC"
+    #'evil-normal-state))
 
 ;; (my/kbd/bind/quick
 ;;  ;; infix C-g;; git (not magit)

@@ -312,6 +312,10 @@ For every entry a custom general definer `my/kbd/prefix/SYMBOL/bind' will be def
        (my/kbd/custom-definer:declare ',name)
        (general-create-definer ,name ,@args)))
 
+  (my/kbd/custom-definer my/kbd/bind/emacs
+   :keymaps my/kbd/custom-global-definer-keymaps
+   :states  '(emacs))
+
   (my/kbd/custom-definer my/kbd/bind/i
    :keymaps my/kbd/custom-global-definer-keymaps
    :states  '(insert))
@@ -3346,6 +3350,48 @@ e.g. use as
   (add-hook 'font-lock-mode-hook
             #'(lambda ()
                 (font-lock-add-keywords nil `((,my/plain-link-re (0 'face/plain-link)))))))
+
+
+(progn
+  ;; ai; agentic coding; claude
+  ;; agents should only be used in subdirectories of ~/agents
+  ;; - we prevent version control from running in that directory and its subdirectories
+  ;;   to avoid the agent creating issues by editing vc config files
+  ;; - `~agent-box.sh` is used for the sandbox
+  ;;    - persitent sandbox home: ~/.local/share/agent-box/home
+
+  (defun my/no-vc-in-agents ()
+    "Turn off vc for files under `~/agents/`, but keep project detection.
+This is to avoid the agent creating issues by editing vc config files.
+"
+    (when (file-in-directory-p default-directory "~/agents/")
+      (setq-local vc-handled-backends nil
+                  project-vc-extra-root-markers '(".git"))))
+  (add-hook 'find-file-hook #'my/no-vc-in-agents -90)
+
+  ;; Refuse to run git in ~/agents (does not work for anything calling git directly)
+  (with-eval-after-load 'magit
+    (setq magit-git-executable "agent-box-git.sh"))
+  (setq vc-git-program "agent-box-git.sh")
+
+  (use-package inheritenv
+    :vc (:url "https://github.com/purcell/inheritenv" :rev :newest))
+
+  (use-package eat :ensure t)
+  (use-package vterm :ensure t
+    :config
+    (with-eval-after-load 'evil
+      (my/evil/set-initial-state
+       :emacs 'vterm-mode)))
+
+  (use-package claude-code :ensure t
+    :vc (:url "https://github.com/stevemolitor/claude-code.el" :rev :newest)
+    :config
+    (with-eval-after-load 'vterm
+      (setq claude-code-terminal-backend 'vterm))
+    (setq claude-code-program "agent-box.sh"
+          claude-code-program-switches '("claude"))
+    (claude-code-mode)))
 
 
 (require 'my--odoo)
