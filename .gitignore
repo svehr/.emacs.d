@@ -2,11 +2,15 @@
 /elpa
 /el-get
 /eln-cache
+/flycheck_init.el
 /.extension
 /.cache
+/.dap-breakpoints
 /transient
+/tree-sitter
 /.lsp-session-*
 /ielm-history.eld
 /tramp
 /places
 /private/yasnippets/*/.yas-compiled-snippets.el
+/projects.eld
