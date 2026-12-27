@@ -3380,6 +3380,8 @@ This is to avoid the agent creating issues by editing vc config files.
   (use-package eat :ensure t)
   (use-package vterm :ensure t
     :config
+    (my/customize 'vterm-max-scrollback 100000
+                  :comment "100000 was the maximum possible when I set this")
     (with-eval-after-load 'evil
       (my/evil/set-initial-state
        :emacs 'vterm-mode)))
