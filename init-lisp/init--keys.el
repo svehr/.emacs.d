@@ -59,7 +59,7 @@
   "C-u"    'evil-scroll-up
   "C-d"    'evil-scroll-down)
 
-(my/kbd/bind/global
+(my/kbd/bind/global-vim
   "C-i"    'evil-jump-forward
   "<tab>"  'evil-jump-forward
   "C-o"    'evil-jump-backward)

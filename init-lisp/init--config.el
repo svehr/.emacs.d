@@ -293,6 +293,9 @@ For every entry a custom general definer `my/kbd/prefix/SYMBOL/bind' will be def
                 (custom-global-definer-keymaps
                  '(global Info-mode-map special-mode-map)
                  "list of keymaps used for all custom global definers")
+                (evil-vim-states
+                 '(normal insert visual replace operator motion)
+                 "list of all evil-states except 'emacs")
                 (evil-states
                 '(normal insert visual replace operator motion emacs)
                  "list of all evil-states"))
@@ -348,6 +351,10 @@ For every entry a custom general definer `my/kbd/prefix/SYMBOL/bind' will be def
   (my/kbd/custom-definer my/kbd/bind/global
    :keymaps my/kbd/custom-global-definer-keymaps
    :states  my/kbd/evil-states)
+
+  (my/kbd/custom-definer my/kbd/bind/global-vim
+   :keymaps my/kbd/custom-global-definer-keymaps
+   :states  my/kbd/evil-vim-states)
 
   (my/kbd/custom-definer my/kbd/bind/global+
    :keymaps (append my/kbd/custom-global-definer-keymaps
